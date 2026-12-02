@@ -1,18 +1,22 @@
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {BODY, C, DISPLAY, OUT, STAMP, clamp} from '../brand';
 import {DotGrid} from '../components/DotGrid';
-import {Logo} from '../components/Logo';
 
-// Placa 5 (8–10 s): el logo se arma girando, cae el nombre
+// Placa 5 (8–10 s): el logo de Morlio cae como un sello
 // y aparece la llamada a la acción para pedir cita.
 
 const AnimatedLogo: React.FC = () => {
 	const frame = useCurrentFrame();
 	return (
-		<Logo
-			size={500}
-			progress={interpolate(frame, [0, 18], [0, 1], {...clamp, easing: OUT})}
-			text={interpolate(frame, [8, 16], [0, 1], {...clamp, easing: STAMP})}
+		<Img
+			src={staticFile('logo/morlio-logo.png')}
+			style={{
+				height: 560,
+				width: 'auto',
+				opacity: interpolate(frame, [0, 5], [0, 1], clamp),
+				scale: interpolate(frame, [0, 8], [1.35, 1], {...clamp, easing: STAMP}),
+				rotate: interpolate(frame, [0, 8], ['-8deg', '0deg'], {...clamp, easing: OUT}),
+			}}
 		/>
 	);
 };
@@ -26,8 +30,8 @@ const Cta: React.FC = () => {
 				display: 'flex',
 				flexDirection: 'column',
 				alignItems: 'center',
-				opacity: interpolate(frame, [22, 30], [0, 1], clamp),
-				translate: interpolate(frame, [22, 34], ['0px 30px', '0px 0px'], {...clamp, easing: OUT}),
+				opacity: interpolate(frame, [18, 26], [0, 1], clamp),
+				translate: interpolate(frame, [18, 30], ['0px 30px', '0px 0px'], {...clamp, easing: OUT}),
 			}}
 		>
 			<div

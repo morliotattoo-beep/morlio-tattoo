@@ -39,7 +39,7 @@ export const MorlioVideo: React.FC = () => {
 				<Audio name="Whoosh a placa 3" src={staticFile('audio/sfx-whoosh.wav')} from={127} volume={0.55} />
 				<Audio name="Whoosh a placa 4" src={staticFile('audio/sfx-whoosh.wav')} from={187} volume={0.55} />
 				<Audio name="Whoosh a placa 5" src={staticFile('audio/sfx-whoosh.wav')} from={232} volume={0.55} />
-				<Audio name="Tic: pide tu cita" src={staticFile('audio/sfx-tic.wav')} from={262} volume={0.6} />
+				<Audio name="Tic: pide tu cita" src={staticFile('audio/sfx-tic.wav')} from={258} volume={0.6} />
 			</Track>
 
 			<Track name="Máquina y golpes">
@@ -51,7 +51,7 @@ export const MorlioVideo: React.FC = () => {
 				<Audio name="Tic foto 4" src={staticFile('audio/sfx-tic.wav')} from={92} volume={0.5} />
 				<Audio name="Máquina: diseño" src={staticFile('audio/sfx-maquina-corta.wav')} from={137} volume={0.3} />
 				<Audio name="Golpe: 35 €" src={staticFile('audio/sfx-golpe.wav')} from={201} volume={0.85} />
-				<Audio name="Golpe grave: logo" src={staticFile('audio/sfx-golpe-grave.wav')} from={248} volume={0.9} />
+				<Audio name="Golpe grave: logo" src={staticFile('audio/sfx-golpe-grave.wav')} from={247} volume={0.9} />
 			</Track>
 		</>
 	);
