@@ -1,5 +1,16 @@
 import {loadFont} from '@remotion/fonts';
-import {Easing, staticFile} from 'remotion';
+import {Easing, staticFile, useVideoConfig} from 'remotion';
+
+// Formato según el tamaño de la composición:
+// 'h' = horizontal 16:9 · 'v' = historia/reel 9:16 · 'f' = feed 4:5
+export type Formato = 'h' | 'v' | 'f';
+export const useFormato = (): Formato => {
+	const {width, height} = useVideoConfig();
+	if (width > height) return 'h';
+	return height / width > 1.5 ? 'v' : 'f';
+};
+// Elige un valor según el formato.
+export const pick = <T,>(f: Formato, h: T, v: T, feed: T): T => (f === 'h' ? h : f === 'v' ? v : feed);
 
 // Colores exactos de la web de Morlio Tattoo (index.html, :root).
 export const C = {

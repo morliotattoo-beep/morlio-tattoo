@@ -1,8 +1,9 @@
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {BODY, C, DISPLAY, OUT, STAMP, clamp} from '../brand';
+import {BODY, C, DISPLAY, OUT, STAMP, clamp, pick, useFormato} from '../brand';
 import {DotGrid} from '../components/DotGrid';
 
 // Placa 4 (6,5–8 s): "Desde 35 €" cae como un sello sobre la polilla en gris.
+// En vertical y feed, "DESDE" va arriba del precio.
 
 const Background: React.FC = () => {
 	const frame = useCurrentFrame();
@@ -25,8 +26,16 @@ const Background: React.FC = () => {
 
 const Price: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
 	return (
-		<div style={{display: 'flex', alignItems: 'baseline', gap: 40}}>
+		<div
+			style={{
+				display: 'flex',
+				flexDirection: f === 'h' ? 'row' : 'column',
+				alignItems: f === 'h' ? 'baseline' : 'center',
+				gap: pick(f, 40, 10, 10),
+			}}
+		>
 			<div
 				style={{
 					fontFamily: DISPLAY,
@@ -44,7 +53,7 @@ const Price: React.FC = () => {
 				style={{
 					fontFamily: DISPLAY,
 					fontWeight: 900,
-					fontSize: 340,
+					fontSize: pick(f, 340, 380, 340),
 					lineHeight: 0.9,
 					color: C.ink,
 					opacity: interpolate(frame, [6, 8], [0, 1], clamp),
@@ -59,14 +68,15 @@ const Price: React.FC = () => {
 
 const Sub: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
 	return (
 		<div
 			style={{
 				fontFamily: BODY,
 				fontWeight: 500,
-				fontSize: 50,
+				fontSize: pick(f, 50, 44, 44),
 				color: C.ink,
-				marginTop: 40,
+				marginTop: pick(f, 40, 56, 48),
 				padding: '14px 34px',
 				border: `1px solid ${C.line}`,
 				borderRadius: 999,
@@ -82,6 +92,7 @@ const Sub: React.FC = () => {
 
 export const Placa4Precio: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
 	return (
 		<AbsoluteFill
 			style={{
@@ -91,7 +102,7 @@ export const Placa4Precio: React.FC = () => {
 		>
 			<Background />
 			<DotGrid />
-			<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+			<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: pick(f, 0, 120, 0)}}>
 				<Price />
 				<Sub />
 			</AbsoluteFill>

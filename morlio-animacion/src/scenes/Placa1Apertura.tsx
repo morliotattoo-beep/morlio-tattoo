@@ -1,5 +1,5 @@
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {C, DISPLAY, OUT, STAMP, clamp} from '../brand';
+import {C, DISPLAY, OUT, STAMP, clamp, pick, useFormato} from '../brand';
 import {DotGrid} from '../components/DotGrid';
 
 // Placa 1 (0–2 s): trama de puntos, una línea que se dibuja como una aguja
@@ -8,9 +8,11 @@ const LETRAS = 'MORLIO'.split('');
 
 const Needle: React.FC = () => {
 	const frame = useCurrentFrame();
-	const w = interpolate(frame, [4, 36], [0, 1100], {...clamp, easing: OUT});
+	const f = useFormato();
+	const full = pick(f, 1100, 860, 860);
+	const w = interpolate(frame, [4, 36], [0, full], {...clamp, easing: OUT});
 	return (
-		<div style={{position: 'relative', width: 1100, height: 4, marginTop: 56}}>
+		<div style={{position: 'relative', width: full, height: 4, marginTop: pick(f, 56, 48, 48)}}>
 			<div style={{width: w, height: 2, marginTop: 1, background: C.soft}} />
 			<div
 				style={{
@@ -48,12 +50,13 @@ const Letter: React.FC<{ch: string; i: number}> = ({ch, i}) => {
 
 const Subtitle: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
 	return (
 		<div
 			style={{
 				fontFamily: DISPLAY,
 				fontWeight: 700,
-				fontSize: 56,
+				fontSize: pick(f, 56, 48, 48),
 				letterSpacing: '0.22em',
 				color: C.soft,
 				marginTop: 40,
@@ -68,6 +71,7 @@ const Subtitle: React.FC = () => {
 
 export const Placa1Apertura: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
 	return (
 		<AbsoluteFill
 			style={{
@@ -86,7 +90,7 @@ export const Placa1Apertura: React.FC = () => {
 					style={{
 						fontFamily: DISPLAY,
 						fontWeight: 900,
-						fontSize: 300,
+						fontSize: pick(f, 300, 250, 250),
 						lineHeight: 0.88,
 						letterSpacing: '0.06em',
 						color: C.ink,

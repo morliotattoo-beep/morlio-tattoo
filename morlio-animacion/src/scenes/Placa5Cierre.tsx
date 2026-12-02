@@ -1,5 +1,5 @@
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {BODY, C, DISPLAY, OUT, STAMP, clamp} from '../brand';
+import {BODY, C, DISPLAY, OUT, STAMP, clamp, pick, useFormato} from '../brand';
 import {DotGrid} from '../components/DotGrid';
 
 // Placa 5 (8–10 s): el logo de Morlio cae como un sello
@@ -7,11 +7,12 @@ import {DotGrid} from '../components/DotGrid';
 
 const AnimatedLogo: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
 	return (
 		<Img
 			src={staticFile('logo/morlio-logo.png')}
 			style={{
-				height: 560,
+				height: pick(f, 560, 660, 520),
 				width: 'auto',
 				opacity: interpolate(frame, [0, 5], [0, 1], clamp),
 				scale: interpolate(frame, [0, 8], [1.35, 1], {...clamp, easing: STAMP}),
@@ -23,10 +24,12 @@ const AnimatedLogo: React.FC = () => {
 
 const Cta: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
+	const ig = <span style={{color: C.ink}}>@morlio_tattoo</span>;
 	return (
 		<div
 			style={{
-				marginTop: 20,
+				marginTop: pick(f, 20, 40, 24),
 				display: 'flex',
 				flexDirection: 'column',
 				alignItems: 'center',
@@ -38,7 +41,7 @@ const Cta: React.FC = () => {
 				style={{
 					fontFamily: DISPLAY,
 					fontWeight: 900,
-					fontSize: 92,
+					fontSize: pick(f, 92, 100, 88),
 					letterSpacing: '0.04em',
 					background: C.ink,
 					color: C.bg,
@@ -53,12 +56,22 @@ const Cta: React.FC = () => {
 				style={{
 					fontFamily: BODY,
 					fontWeight: 500,
-					fontSize: 46,
+					fontSize: pick(f, 46, 50, 46),
+					lineHeight: 1.35,
 					color: C.soft,
 					marginTop: 30,
+					textAlign: 'center',
 				}}
 			>
-				WhatsApp 614 172 852 · <span style={{color: C.ink}}>@morlio_tattoo</span>
+				{f === 'h' ? (
+					<>WhatsApp 614 172 852 · {ig}</>
+				) : (
+					<>
+						WhatsApp 614 172 852
+						<br />
+						{ig}
+					</>
+				)}
 			</div>
 		</div>
 	);
@@ -66,6 +79,7 @@ const Cta: React.FC = () => {
 
 export const Placa5Cierre: React.FC = () => {
 	const frame = useCurrentFrame();
+	const f = useFormato();
 	return (
 		<AbsoluteFill style={{backgroundColor: C.bg, opacity: interpolate(frame, [0, 3], [0, 1], clamp)}}>
 			<DotGrid />
@@ -74,6 +88,7 @@ export const Placa5Cierre: React.FC = () => {
 				style={{
 					justifyContent: 'center',
 					alignItems: 'center',
+					paddingBottom: pick(f, 0, 120, 0),
 					scale: interpolate(frame, [0, 60], [1, 1.03], clamp),
 				}}
 			>
