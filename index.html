@@ -65,10 +65,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 
 /* galería */
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-.grid{columns:3 260px;column-gap:16px}
-.grid button{all:unset;display:block;width:100%;margin:0 0 16px;break-inside:avoid;cursor:zoom-in;position:relative;border-radius:6px;overflow:hidden;background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.grid button{all:unset;display:block;width:100%;aspect-ratio:4/5;cursor:zoom-in;position:relative;border-radius:6px;overflow:hidden;background:var(--panel)}
 .grid button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.grid img{width:100%;height:auto;transition:transform .4s}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .grid button:hover img{transform:scale(1.03)}
 .grid span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 
@@ -358,5 +358,8 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   document.getElementById("y").textContent = new Date().getFullYear();
 }
 </script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/animaciones.js"></script>
 </body>
 </html>
