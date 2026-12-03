@@ -93,6 +93,18 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .card b{display:block;font:900 40px/1 "Big Shoulders Display",sans-serif;margin-bottom:10px}
 .card p{color:var(--soft)}
 
+/* cuidados */
+.care-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media(max-width:820px){.care-head{grid-template-columns:minmax(0,1fr)}}
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:34px 0 0;padding:0;list-style:none;counter-reset:c}
+.care li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+.care small{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--accent);border-radius:99px;padding:4px 10px;margin-bottom:14px;font-weight:700}
+.care p{color:var(--soft);font-size:15px;margin-top:8px}
+.care-warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.care-warn > div{border:1px solid var(--ink);border-radius:6px;padding:24px}
+.care-warn ul{margin:12px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.care-warn li{margin-top:6px}
+
 /* cita */
 .book{text-align:center}
 .book h2{font-size:clamp(44px,8vw,96px)}
@@ -146,6 +158,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
       <a href="#trabajos">Trabajos</a>
       <a href="#estilos">Estilos</a>
       <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#cuidados">Cuidados</a>
       <a href="#cita">Pedir cita</a>
     </div>
     <a class="btn solid js-wa" href="https://ig.me/m/morlio_tattoo" target="_blank" rel="noopener" style="min-height:44px;padding:8px 18px">Pedir cita</a>
@@ -234,8 +247,29 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
       <li><span class="n">1</span><div><h3>Higiene ante todo</h3><p>Material de un solo uso, superficies protegidas y desinfectadas en cada sesión.</p></div></li>
       <li><span class="n">2</span><div><h3>Diseño a medida</h3><p>Partimos de tu idea y la adapto a la zona del cuerpo. Antes de empezar ves el diseño y lo ajustamos juntos.</p></div></li>
       <li><span class="n">3</span><div><h3>Estudio privado</h3><p>Un espacio tranquilo y cuidado, con cita previa, para que estés cómodo durante toda la sesión.</p></div></li>
-      <li><span class="n">4</span><div><h3>Seguimiento</h3><p>Te explico los cuidados al terminar y quedo disponible para cualquier duda mientras cicatriza.</p></div></li>
+      <li><span class="n">4</span><div><h3>Seguimiento</h3><p>Te explico los <a href="#cuidados">cuidados</a> al terminar y quedo disponible para cualquier duda mientras cicatriza.</p></div></li>
     </ol>
+  </div>
+</section>
+
+<section class="band" id="cuidados">
+  <div class="wrap">
+    <div class="care-head">
+      <h2>Cuidados después del tatuaje</h2>
+      <p class="lead">Los primeros 15 días son los más importantes. Si sigues estos pasos, tu tatuaje curará bien y conservará todo el color.</p>
+    </div>
+    <ol class="care">
+      <li><small>A las 2 horas</small><h3>Quita el film</h3><p>Ni antes ni después. Si lo quitas antes, la herida queda expuesta demasiado pronto; si lo dejas más tiempo, la piel no respira y puede infectarse.</p></li>
+      <li><small>Al quitar el film</small><h3>Lávalo y déjalo al aire</h3><p>Lávalo con agua y jabón neutro: de glicerina líquido (en cualquier farmacia) o jabón blanco básico. Sin alcohol ni perfume. No lo vuelvas a tapar con film ni con nada.</p></li>
+      <li><small>Cómo lavarlo</small><h3>Sin miedo, pero con suavidad</h3><p>Con las manos limpias, haz círculos suaves hasta quitar los restos de tinta y sangre. Sécalo a toquecitos con papel de cocina, sin frotar.</p></li>
+      <li><small>Durante 2 semanas</small><h3>3 lavados al día</h3><p>Mañana, tarde y noche, todos los días, durante dos semanas.</p></li>
+      <li><small>A partir de las 48 horas</small><h3>Empieza con la crema</h3><p>Los dos primeros días deja que la piel se seque un poco. Después, la crema ayuda a que cure mejor.</p></li>
+      <li><small>Muy poca cantidad</small><h3>Una capa finísima</h3><p>Crema neutra, sin alcohol ni perfume. Solo tiene que quedar un ligero brillo: si pones mucha, la piel no respira y puede infectarse.</p></li>
+    </ol>
+    <div class="care-warn">
+      <div><h3>Durante 15 días, evita</h3><ul><li>El sol y el solárium.</li><li>La playa, la piscina y los baños largos.</li><li>Rascarte o quitarte las costras: se lleva la tinta y el tatuaje pierde color. Si pica, es normal.</li></ul></div>
+      <div><h3>¿Algo no va bien?</h3><ul><li>Si la zona se pone cada vez más roja, caliente o hinchada, sale pus o tienes fiebre, escríbeme y acude a tu médico.</li><li>Para cualquier otra duda mientras cura, <a href="https://ig.me/m/morlio_tattoo" target="_blank" rel="noopener">escríbeme por Instagram</a>.</li></ul></div>
+    </div>
   </div>
 </section>
 
