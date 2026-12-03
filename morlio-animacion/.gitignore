@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Renders de video: pesan mucho, se generan con npm run render:*
+Renders/**/*.mp4
+Renders/**/*.mov
+Renders/**/*.webm
+*.mp4
+!public/**/*.mp4
