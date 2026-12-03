@@ -13,7 +13,7 @@
       .from(".hero .frame", { scale: 0.94, autoAlpha: 0 }, "-=0.7");
 
     // Aparición al hacer scroll
-    const reveal = ".grid > button, .style, .list li, .info .card, .steps > div";
+    const reveal = ".grid > button, .style, .list li, .care > li, .care-warn > div, .info .card, .steps > div";
     gsap.set(reveal, { y: 30, autoAlpha: 0 });
     ScrollTrigger.batch(reveal, {
       start: "top 90%",
